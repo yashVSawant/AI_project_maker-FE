@@ -41,10 +41,12 @@ return aiUpdateComponentData ?
           aiUpdateComponentData && updateComponentsMutate(aiUpdateComponentData)
         }} disabled={isPendingUpdateComponents}>{isPendingUpdateComponents ? "Updating ...":"Apply"}</Button>
         <Button variant={ButtonVariant.SECONDARY} onClick={()=>{
-          queryClient.setQueryData(["projects",projectId],()=>{
-            return projectQueryData
-          })
-          setAiUpdatecomponentData(null)
+          if (projectQueryData && Object.keys(projectQueryData).length > 0) {
+            queryClient.setQueryData(["projects", projectId], () => projectQueryData);
+          } else {
+            queryClient.invalidateQueries({ queryKey: ["projects", projectId] });
+          }
+          setAiUpdatecomponentData(null);
         }} disabled={isPendingUpdateComponents}>Remove</Button>
 </div></DraggableWrapper>:<></>
 }

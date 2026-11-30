@@ -40,7 +40,7 @@ const HoverTools = ({
       <Button
         variant={ButtonVariant.SECONDARY}
         onClick={onClose}
-        leftIcon={<X className="w-4 h-4 text-red" />}
+        leftIcon={<X className="w-4 h-4 text-red-600" />}
         className={buttonClassName}
       ></Button>
     </span>

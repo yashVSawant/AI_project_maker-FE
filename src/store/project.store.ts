@@ -20,10 +20,12 @@ type ProjectState = {
   isEditModeOn: boolean;
   conditions: ConditionState[];
   selectedComponentId?: string | null;
+  selectedPageId?: string | null;
   aiUpdateComponentData : updateComponentType | null;
   projectQueryData:any
 
   setProjectId: (id: string | null) => void;
+  setSelectedPageId: (id: string | null) => void;
   setEditMode: (value: boolean) => void;
   addConditions: (condtions: ConditionState[]) => void;
   removeCondition: (conditionId: string) => void;
@@ -41,10 +43,12 @@ export const useProjectStore = create<ProjectState>((set) => ({
   isEditModeOn: false,
   conditions: [],
   selectedComponentId: null,
+  selectedPageId: null,
   aiUpdateComponentData:null,
   projectQueryData:{},
 
   setProjectId: (id) => set({ projectId: id }),
+  setSelectedPageId: (id) => set({ selectedPageId: id }),
   setEditMode: (value) => set({ isEditModeOn: value }),
   addConditions: (condtions) =>
     set((state) => ({

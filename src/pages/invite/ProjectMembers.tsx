@@ -42,7 +42,7 @@ const ProjectMembers = () => {
     onSuccess: () => {
       showToast({ type: "success", message: "Invite sent!" });
       setInviteOpen(false);
-      queryClient.invalidateQueries({ queryKey: ["project-users", projectId] });
+      queryClient.invalidateQueries({ queryKey: ["project-member", projectId] });
     },
   });
 
@@ -52,7 +52,7 @@ const ProjectMembers = () => {
 
     onSuccess: () => {
       showToast({ type: "success", message: "User removed" });
-      queryClient.invalidateQueries({ queryKey: ["project-users", projectId] });
+      queryClient.invalidateQueries({ queryKey: ["project-member", projectId] });
     },
   });
 

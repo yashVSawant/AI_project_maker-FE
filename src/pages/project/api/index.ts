@@ -19,13 +19,31 @@ export const deleteDescription = async(componentId:string, )=>{
 }
 
 export const editRules = async(componentId:string, rule:string)=>{
-  return await axiosInstance.patch(`/project/description/${componentId}`,{rule})
+  return await axiosInstance.patch(`/project/rules/${componentId}`,{rule})
 }
 
 export const deleteRules = async(componentId:string )=>{
-  return await axiosInstance.delete(`/project/description/${componentId}`)
+  return await axiosInstance.delete(`/project/rules/${componentId}`)
 }
 
 export const deleteComponent = async (componentId:string)=>{
-  return await axiosInstance.delete(`project/component/${componentId}`)
+  return await axiosInstance.delete(`/project/component/${componentId}`)
 }
+
+export const addProjectPage = async (
+  projectId: string,
+  data: { name: string; route: string; description?: string; rules?: string }
+) => {
+  return await axiosInstance.post(`/project/${projectId}/page`, data);
+};
+
+export const updateProjectPage = async (
+  pageId: string,
+  data: { name?: string; route?: string; description?: string; rules?: string }
+) => {
+  return await axiosInstance.patch(`/project/page/${pageId}`, data);
+};
+
+export const deleteProjectPage = async (pageId: string) => {
+  return await axiosInstance.delete(`/project/page/${pageId}`);
+};

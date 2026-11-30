@@ -97,7 +97,7 @@ const Projects = () => {
                 key={project.id}
                 id={"project-" + project.id}
                 onClick={() => {
-                  navigate(`/project/${project.id}/edit`);
+                  navigate(`/project/${project.id}`);
                 }}
                 className="
                   group

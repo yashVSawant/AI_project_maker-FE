@@ -22,6 +22,14 @@ export const tailwindOptions = {
     { label: "Auto", value: "w-auto" },
   ],
 
+  height: [
+    { label: "Auto", value: "h-auto" },
+    { label: "Fit", value: "h-fit" },
+    { label: "Full", value: "h-full" },
+    { label: "Medium", value: "h-64" },
+    { label: "Screen", value: "h-screen" },
+  ],
+
   padding: [
     { label: "P-2", value: "p-2" },
     { label: "P-4", value: "p-4" },

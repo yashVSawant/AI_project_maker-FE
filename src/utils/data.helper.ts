@@ -136,6 +136,18 @@ export const getComponentTreeInTree = (
 };
 
 
+const CATEGORY_PATTERNS: Record<string, RegExp> = {
+  backgroundColor: /^bg-(red|blue|green|yellow|purple|pink|orange|cyan|black|white|slate|gray|zinc|neutral|stone|emerald|teal|sky|indigo|violet|fuchsia|rose|amber)/,
+  textColor: /^text-(red|blue|green|yellow|purple|pink|orange|cyan|black|white|slate|gray|zinc|neutral|stone|emerald|teal|sky|indigo|violet|fuchsia|rose)/,
+  padding: /^p(x|y|t|b|l|r)?-/,
+  gap: /^gap-/,
+  width: /^w-/,
+  height: /^h-/,
+  flexDirection: /^flex-(row|col)/,
+  justifyContent: /^justify-/,
+  alignItems: /^items-/,
+};
+
 export const generateUpdatedClassName = ({
   existingClassName,
   selectedClasses,
@@ -143,13 +155,21 @@ export const generateUpdatedClassName = ({
   existingClassName?: string;
   selectedClasses: Record<string, string>;
 }) => {
-  const existing = existingClassName?.split(" ") || [];
+  let classes = (existingClassName || "")
+    .split(/\s+/)
+    .filter(Boolean);
 
-  const selectedValues = Object.values(selectedClasses);
+  // For each section in selectedClasses, remove all existing classes matching that section
+  Object.entries(selectedClasses).forEach(([section, selectedValue]) => {
+    const pattern = CATEGORY_PATTERNS[section];
+    if (pattern) {
+      classes = classes.filter((cls) => !pattern.test(cls));
+    }
 
-  const filteredExisting = existing.filter(
-    (cls) => !selectedValues.includes(cls)
-  );
+    if (selectedValue) {
+      classes.push(selectedValue);
+    }
+  });
 
-  return [...filteredExisting, ...selectedValues].join(" ").trim();
+  return Array.from(new Set(classes)).join(" ").trim();
 };

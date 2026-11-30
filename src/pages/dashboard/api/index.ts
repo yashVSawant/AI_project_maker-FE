@@ -1,8 +1,9 @@
 import axiosInstance from "../../../apis/axios";
 import type { ComponentDTO } from "../../project/dto/component.dto";
 
-export const generateProject = async (promt: string) => {
-  return await axiosInstance.post("/project/generate", { promt });
+export const generateProject = async (data: { promt: string; routes?: string[] } | string) => {
+  const payload = typeof data === "string" ? { promt: data } : data;
+  return await axiosInstance.post("/project/generate", payload);
 };
 
 export const editProjectComponent = async (promt: string , componentId:string , componentTree?:any) => {
@@ -18,9 +19,9 @@ export const updateSingleComponentManually = async (projectId: string , componen
 };
 
 export const getComponentData = async (componentId:string)=>{
-  return await axiosInstance.get(`project/component/${componentId}`)
+  return await axiosInstance.get(`/project/component/${componentId}`)
 }
 
 export const getUserData = async ()=>{
-  return await axiosInstance.get("user/me")
+  return await axiosInstance.get("/user/me")
 }

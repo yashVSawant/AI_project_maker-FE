@@ -47,12 +47,12 @@ export const Modal: React.FC<ModalProps> = ({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="absolute inset-0 bg-gray bg-opacity-75 transition-opacity" />
+          <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity" />
         </Transition.Child>
         <div
           className={classNames(
             mainClassName,
-            "fixed inset-0 bg-black/5  w-screen overflow-y-auto !font-poppins flex items-center justify-center",
+            "fixed inset-0 w-screen overflow-y-auto flex items-center justify-center p-4",
           )}
         >
           <div

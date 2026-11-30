@@ -52,6 +52,10 @@ const Login = () => {
     },
     onError: (err: any) => {
       console.log("error", err);
+      showToast({
+        type: "error",
+        message: err?.response?.data?.message || "Invalid email or password",
+      });
     },
   });
 

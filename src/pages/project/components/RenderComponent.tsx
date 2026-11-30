@@ -1,9 +1,8 @@
-import  { useState } from "react";
+import { useState } from "react";
 import type { ComponentDTO } from "../dto/component.dto";
 import { useProjectStore } from "../../../store/project.store";
 import HoverTools from "../../../components/HoverTools";
 import DeleteConfirmModal from "./DeleteConfirmModal";
-import { useNavigate, useParams } from "react-router-dom";
 
 const VOID_ELEMENTS = ["input", "img", "br", "hr", "meta", "link","textarea"];
 
@@ -17,26 +16,24 @@ const RenderComponent = ({
   conditions = [],
   style,
 }: ComponentDTO) => {
-  const navigate = useNavigate();
-  const{ projectId ,componentId} = useParams();
   const Tag = type as any;
-  const { conditions: projectConditions, selectedComponentId, setSelectedComponentId ,aiUpdateComponentData } = useProjectStore();
+  const {
+    conditions: projectConditions,
+    selectedComponentId,
+    setSelectedComponentId,
+    aiUpdateComponentData,
+  } = useProjectStore();
 
   const [isHovered, setIsHovered] = useState(false);
   const [hoverRect, setHoverRect] = useState<DOMRect | null>(null);
-  // const [selectedId, setSelectedId] = useState<string | null>(null);
-
-  // const [openRules, setOpenRules] = useState(false);
-  // const [openDescription, setOpenDescription] = useState(false);
-  const [openDeleteConfirm ,setOpenDeleteConfirm] = useState(false);
-  // const [openAIEdit ,setOpenAIEdit] = useState(false);
+  const [openDeleteConfirm, setOpenDeleteConfirm] = useState(false);
 
   // ✅ HIDDEN
   const isHidden = projectConditions.some(
     (c) =>
       conditions.find((cond) => cond.conditionId === c.conditionId) &&
       c.active &&
-      c.action === "HIDDEN",
+      c.action === "HIDDEN"
   );
 
   if (isHidden) return null;
@@ -46,8 +43,11 @@ const RenderComponent = ({
     (c) =>
       conditions.find((cond) => cond.conditionId === c.conditionId) &&
       c.active &&
-      c.action === "DISABLED",
+      c.action === "DISABLED"
   );
+
+  const isSelected = selectedComponentId === id;
+
   const commonProps = {
     "data-id": id,
     ...(Tag === "button" ? { type: "button" } : {}),
@@ -68,51 +68,31 @@ const RenderComponent = ({
     },
     className: `${className} ${
       isHovered ? "relative outline outline-1 outline-blue-500" : ""
-    } ${selectedComponentId === id || componentId === id ? "ring-2 ring-red-600" : ""}`,
+    } ${isSelected ? "ring-2 ring-amber-500 shadow-md" : ""}`,
     title: description,
     disabled: isDisabled,
   };
-const handleToolClick = (
-  button: "edit"|"editWithAI" | "delete" | "close" | "rules" | "description"
-) => {
-  switch (button) {
-    case "edit":
-      // handle edit
-      navigate(`/project/${projectId}/${id}`);
-      setSelectedComponentId(null)
-      break;
 
-    case "delete":
-      // handle delete
-      setOpenDeleteConfirm(true);
-      setSelectedComponentId(null);
-      break;
+  const handleToolClick = (
+    button: "edit" | "editWithAI" | "delete" | "close" | "rules" | "description"
+  ) => {
+    switch (button) {
+      case "edit":
+        setSelectedComponentId(id);
+        break;
 
-    case "close":
-      setSelectedComponentId(null)
-      break;
+      case "delete":
+        setOpenDeleteConfirm(true);
+        break;
 
-    // case "rules":
-    //   // handle rules
-    //   setOpenRules(true);
-    //   setSelectedComponentId(null);
-    //   break;
+      case "close":
+        setSelectedComponentId(null);
+        break;
 
-    // case "description":
-    //   // handle description
-    //   setOpenDescription(true);
-    //   setSelectedComponentId(null);
-    //   break;
-    // case "editWithAI" :
-    //   //handle edit with ai
-    //   setOpenAIEdit(true);
-    //   setSelectedComponentId(null);
-    //   break;
-
-    default:
-      break;
-  }
-};
+      default:
+        break;
+    }
+  };
   return (
     <>
       {VOID_ELEMENTS.includes(type) ? (

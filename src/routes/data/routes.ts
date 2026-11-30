@@ -9,12 +9,12 @@ import Projects from "../../pages/project/Projects";
 const pagesRoutes = [
   { path: "/projects", element: Projects, permission: "auth" },
   { path: "/login", element: Login, permission: "public" },
-  {path:"/signup",element:Signup , permission:'public'},
+  { path: "/signup", element: Signup, permission: "public" },
   { path: "/add/project", element: AddEditProject, permission: "auth" },
-  { path: "/project/:projectId/:componentId", element: Project, permission: "auth",  },
-  {path:"members/:projectId",element:ProjectMembers , permission:"auth",},
-  {path:"invites",element:InviteListPage,permission:"auth"},
-  // { path: "/project/:projectId/edit/:componentId", element: ComponentEditorSpace, permission: "auth",  },
+  { path: "/project/:projectId", element: Project, permission: "auth" },
+  { path: "/project/:projectId/:componentId", element: Project, permission: "auth" },
+  { path: "/members/:projectId", element: ProjectMembers, permission: "auth" },
+  { path: "/invites", element: InviteListPage, permission: "auth" },
 ];
 
 export default pagesRoutes;
